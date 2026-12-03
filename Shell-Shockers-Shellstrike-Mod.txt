@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name Shellshockers Shellstrike Mod
 // @namespace https://github.com/Virojet
-// @version 1.0.3
+// @version 1.0.4
 // @description Fixed Shellstrike logos on blast smoke, yolk bursts and shell fragments. No settings.
 // @author Virojet
 // @license MIT
@@ -93,11 +93,12 @@
 
 /* Compact Shellstrike preset: embedded losslessly packed 128px artwork.
    Smoke and shell alpha, sprite motion, team tint and fog remain the game's.
-   Adapted from Virojet's MIT Smoke Logo lifecycle; artwork supplied by the user. */
+   Adapted from Virojet's MIT Smoke Logo lifecycle; artwork supplied by the user.
+   Smoke cell 240 is also Smoke Logo's: while this runs it owns it (Smoke Logo 1.0.5+ pauses). Use one at a time. */
 (() => {
   'use strict';
   if (window.ssShellstrike) return;
-  const VERSION = '1.0.3',
+  const VERSION = '1.0.4',
     SIZE = 128,
     ATLAS = 2048,
     PUFF = 144,
@@ -183,7 +184,7 @@
       if (free[i]) used = true;
     if (used)
       for (let i = 3; i < free.length; i += 4)
-        if (free[i] !== puff[i]) throw new Error('The reserved smoke cell has a different shape.');
+        if (free[i] !== puff[i]) throw new Error(window.ssSmokeLogo ? 'Smoke Logo is drawing in the same smoke cell; use one smoke-logo mod at a time.' : 'The reserved smoke cell has a different shape.');
     let copy = null;
     try {
       copy = original.clone();
@@ -399,6 +400,7 @@
       paused,
       issue,
       preset: 'Shellstrike',
+      owner: running,
       phase: !running ? 'stopped' : paused ? 'paused' : !(picture && yolkPicture) ? 'loading artwork' : managers.size === 3 ? 'active' : currentScene ? 'waiting for particle pools' : 'waiting for match'
     })
   };

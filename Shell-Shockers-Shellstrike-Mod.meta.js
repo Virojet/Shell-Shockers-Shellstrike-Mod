@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name Shellshockers Shellstrike Mod
 // @namespace https://github.com/Virojet
-// @version 1.0.3
+// @version 1.0.4
 // @description Fixed Shellstrike logos on blast smoke, yolk bursts and shell fragments. No settings.
 // @author Virojet
 // @license MIT
